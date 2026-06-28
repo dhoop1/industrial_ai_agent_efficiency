@@ -20,7 +20,7 @@ from typing import Dict, Optional
 class VisionConfig:
     # OpenAI-compatible endpoint for the Qwen3-VL deployment.
     base_url: str = os.getenv("VLLM_BASE_URL", "http://89.169.112.191:8080/v1")
-    model: str = os.getenv("VLLM_MODEL", "Qwen3-VL-30B-A3B-Instruct-FP8")
+    model: str = os.getenv("VLLM_MODEL", "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8")
     # The key is read from the environment (Bearer $VLLM_KEY) and never hardcoded.
     api_key: str = field(default_factory=lambda: os.getenv("VLLM_KEY", ""))
 
