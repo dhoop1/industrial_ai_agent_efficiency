@@ -24,7 +24,7 @@ recommends root-cause analyses and potential solutions.
 
 Outputs: a structured object (JSON) and an **HTML report in the Falconi visual identity**.
 
-<img src="docs/example_report.png" alt="Example efficiency report" width="800">
+<img src="example_report.png" alt="Example efficiency report" width="800">
 
 
 ## Architecture
