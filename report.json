@@ -1,0 +1,56 @@
+{
+  "source_label": "xsens_002_WS30_2023_10_04_in_camera_cropped.mp4",
+  "media_type": "video",
+  "frames_analysed": 118,
+  "observed_duration_s": 58.87,
+  "oee": {
+    "observed_duration_s": 59.0,
+    "planned_production_time_s": 59.0,
+    "bottleneck_rationale": "No machines were detected.",
+    "availability": 0.0,
+    "performance": 0.0,
+    "quality": 0.0,
+    "oee": 0.0,
+    "run_time_s": 0.0,
+    "downtime_s": 0.0,
+    "total_units": 0,
+    "good_units": 0,
+    "defective_units": 0,
+    "rework_units_est": 0,
+    "stop_events": [],
+    "downtime_by_cause_s": {},
+    "timelines": [],
+    "speed_loss_notes": ""
+  },
+  "workforce": {
+    "avg_workers": 0.0,
+    "peak_workers": 0,
+    "recommended_operators": 0.0,
+    "coverage_by_bucket": [
+      {
+        "label": "2023-10-04 Shift A",
+        "avg_workers": 0.0,
+        "min_workers": 0,
+        "max_workers": 0,
+        "active_stations": 0.0,
+        "coverage_ratio": 1.0
+      }
+    ],
+    "activity_distribution": {},
+    "movement_notes": "0% of observed worker-frames were idle or in transit. Movement profile looks reasonable; most time is value-adding.",
+    "understaffed_buckets": [],
+    "overstaffed_buckets": []
+  },
+  "robotics": {
+    "robots_observed": [],
+    "total_actions": 0,
+    "total_errors": 0,
+    "error_rate": 0.0,
+    "error_patterns": [],
+    "optimization_opportunities": [
+      "No dominant robotics issue observed in this sample; continue monitoring and log edge cases for the learning loop."
+    ]
+  },
+  "executive_summary": "Automated synthesis unavailable (model call failed: RuntimeError). Numeric results above are still valid.",
+  "recommendations": []
+}

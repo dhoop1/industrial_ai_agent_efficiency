@@ -118,19 +118,28 @@ def _reencode_image_bytes(raw: bytes, cfg: MediaConfig) -> str:
 # --------------------------------------------------------------------------- #
 def _extract_video_frames(raw: bytes, cfg: MediaConfig) -> Tuple[List[Frame], float]:
     import cv2
+    import os
+    import tempfile
 
-    # OpenCV needs a file/stream; write to a temp file.
-    with tempfile.NamedTemporaryFile(suffix=".mp4", delete=True) as tmp:
-        tmp.write(raw)
-        tmp.flush()
-        cap = cv2.VideoCapture(tmp.name)
+    # Write to a temp file and CLOSE it before OpenCV opens it.
+    # On Windows a file cannot be opened by two handles at once, so we must
+    # release Python's handle first (delete=False + manual cleanup).
+    fd, tmp_path = tempfile.mkstemp(suffix=".mp4")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(raw)
+
+        cap = cv2.VideoCapture(tmp_path)
         if not cap.isOpened():
-            raise RuntimeError("OpenCV could not open the video stream")
+            raise RuntimeError(
+                "OpenCV could not open the video stream. The codec may be "
+                "unsupported by this OpenCV build (try re-encoding to H.264 mp4)."
+            )
 
         fps = cap.get(cv2.CAP_PROP_FPS) or 0.0
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
         if fps <= 0:
-            fps = 25.0  # sane default if metadata is missing
+            fps = 25.0
         duration_s = (total_frames / fps) if total_frames > 0 else 0.0
 
         step_frames = max(1, int(round(fps * cfg.frame_interval_s)))
@@ -153,6 +162,11 @@ def _extract_video_frames(raw: bytes, cfg: MediaConfig) -> Tuple[List[Frame], fl
         if duration_s == 0.0 and frames:
             duration_s = frames[-1].timestamp_s + cfg.frame_interval_s
         return frames, duration_s
+    finally:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
 
 
 # --------------------------------------------------------------------------- #
